@@ -240,7 +240,11 @@ a { color: var(--ox-brand); text-decoration-thickness: 1px; text-underline-offse
 /* En la página de inicio del módulo el título es más grande, como el saludo del panel */
 :root[data-sky="full"] .ox-page-head { padding: 6px 0 30px; }
 :root[data-sky="full"] .ox-page-head h1 { font-size: clamp(32px, 3.6vw, 48px); }
-.ox-menu-btn { display: none; }
+/* El botón "Menú" solo existe en pantallas chicas (ver el final del
+   archivo). Lleva dos clases para ganarle a .ox-btn, que también
+   define display y está más abajo: si no, se vería en la computadora
+   sin hacer nada. */
+.ox-btn.ox-menu-btn { display: none; }
 .ox-footer { padding-top: 12px; font-size: 12px; color: var(--ox-faint); border-top: 1px solid var(--ox-line); }
 
 
@@ -517,7 +521,7 @@ a { color: var(--ox-brand); text-decoration-thickness: 1px; text-underline-offse
     box-shadow: var(--ox-shadow);
   }
   .ox-app.is-menu-open .ox-side { transform: none; }
-  .ox-menu-btn { display: inline-flex; margin-bottom: 8px; }
+  .ox-btn.ox-menu-btn { display: inline-flex; margin-bottom: 8px; }
   .ox-main { padding: 18px 16px 24px; }
   .ox-page-head { padding-bottom: 6px; }
   :root[data-sky="full"] .ox-page-head { padding-bottom: 14px; }
