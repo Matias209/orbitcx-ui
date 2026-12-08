@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrones de pantalla · OrbitCX UI v2</title>
+<!-- Estilos y núcleo compartidos de la suite (v2) -->
+<link rel="stylesheet" href="v2/orbit.css">
+<script src="v2/orbit.js"></script>
+<style>
+  /* Estilos que solo usa esta guía (no van en orbit.css) */
+  .guia-seccion { display: grid; gap: 14px; scroll-margin-top: 24px; padding-top: 18px; }
+  .guia-seccion > header h2 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; }
+  .guia-seccion > header p { margin: 4px 0 0; max-width: 70ch; color: var(--ox-muted); }
+
+  .muestras { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .muestra { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .muestra i { width: 28px; height: 28px; border-radius: 8px; background: var(--c); border: 1px solid rgba(255, 255, 255, .1); flex: none; }
+  .muestra small { display: block; color: var(--ox-faint); font-family: var(--ox-font-mono); font-size: 11.5px; }
+
+  .tipos { display: grid; gap: 14px; }
+  .tipos p { margin: 0; display: flex; align-items: baseline; gap: 18px; }
+  .tipos small { width: 130px; flex: none; color: var(--ox-faint); font-size: 12px; }
+
+  .iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+  .iconos span { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; color: var(--ox-muted); background: rgba(255, 255, 255, .02); }
+  .iconos .ox-icon { color: var(--ox-text); }
+
+  .cliente small { display: block; color: var(--ox-muted); font-size: 12.5px; }
+  .vence { font-size: 12.5px; color: var(--c, var(--ox-muted)); white-space: nowrap; }
+  .sugerencia { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--ox-radius-sm); background: rgba(255, 255, 255, .025); text-decoration: none; color: var(--ox-text); }
+  .sugerencia:hover { background: rgba(255, 255, 255, .05); }
+  .sugerencia small { color: var(--ox-muted); font-size: 12.5px; }
+  .detalle-titulo { display: grid; gap: 8px; }
+  .detalle-titulo h2 { font-size: 22px; font-weight: 400; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<div class="ox-app">
+  <aside class="ox-side" id="ox-side"></aside>
+
+  <main class="ox-main">
+    <button class="ox-btn ox-btn-secondary ox-menu-btn" type="button" data-ox-menu aria-label="Abrir menú">
+      <svg class="ox-icon"><use href="#i-menu"/></svg>Menú
+    </button>
+
+    <header class="ox-page-head">
+      <div>
+        <p class="ox-eyebrow">OrbitCX UI v2</p>
+        <h1>Patrones de pantalla</h1>
+        <p>Las piezas que comparten los cuatro módulos. Cada sección es un tipo de pantalla, armada solo con las clases de orbit.css y datos de ejemplo de Big Tower.</p>
+      </div>
+    </header>
+
+
+    <!-- ================= Fundamentos ================= -->
+    <section class="guia-seccion" id="fundamentos">
+      <header>
+        <h2>Fundamentos</h2>
+        <p>Un azul para toda la interfaz y un color por módulo, que solo aparece en el selector de módulos y en sus datos.</p>
+      </header>
+
+      <div class="ox-grid" style="--min: 320px">
+        <article class="ox-card">
+          <div class="ox-card-head"><h3>Colores</h3></div>
+          <div class="muestras">
+            <span class="muestra"><i style="--c: var(--ox-brand)"></i><span>Interfaz<small>--ox-brand</small></span></span>
+            <span class="muestra"><i style="--c: var(--ox-nebula)"></i><span>Nebula<small>--ox-nebula</small></span></span>
+            <span class="muestra"><i style="--c: var(--ox-comet)"></i><span>Comet<small>--ox-comet</small></span></span>
+            <span class="muestra"><i style="--c: var(--ox-mission)"></i><span>Mission Control<small>--ox-mission</small></span></span>
+            <span class="muestra"><i style="--c: var(--ox-constellation)"></i><span>Constellation<small>--ox-constellation</small></span></span>
+            <span class="muestra"><i style="--c: var(--ox-ok)"></i><span>Bien<small>--ox-ok</small></span></span>
+            <span class="muestra"><i style="--c: var(--ox-warn)"></i><span>Atención<small>--ox-warn</small></span></span>
+            <span class="muestra"><i style="--c: var(--ox-danger)"></i><span>Urgente<small>--ox-danger</small></span></span>
+          </div>
+        </article>
+
+        <article class="ox-card">
+          <div class="ox-card-head"><h3>Tipografía: Geist</h3></div>
+          <div class="tipos">
+            <p><small>Título de página</small><span style="font-size: 32px; letter-spacing: -.035em; line-height: 1">Bandeja de tickets</span></p>
+            <p><small>Título de panel</small><span style="font-size: 15px; font-weight: 500">Tickets por vencer</span></p>
+            <p><small>Texto</small><span>El cliente no tiene servicio desde ayer.</span></p>
+            <p><small>Dato secundario</small><span class="ox-muted" style="font-size: 12.5px">Hace 18 min</span></p>
+            <p><small>Código</small><span class="ox-mono">TK-2041</span></p>
+          </div>
+        </article>
+      </div>
+
+      <article class="ox-card">
+        <div class="ox-card-head"><h3>Controles</h3></div>
+        <div class="ox-row" style="gap: 10px 12px">
+          <button class="ox-btn ox-btn-primary" type="button"><svg class="ox-icon"><use href="#i-mas"/></svg>Nuevo ticket</button>
+          <button class="ox-btn ox-btn-secondary" type="button"><svg class="ox-icon"><use href="#i-descargar"/></svg>Descargar</button>
+          <button class="ox-btn ox-btn-ghost" type="button">Ver todos</button>
+          <button class="ox-btn ox-btn-danger" type="button"><svg class="ox-icon"><use href="#i-borrar"/></svg>Eliminar</button>
+          <button class="ox-icon-btn" type="button" aria-label="Alertas (4 nuevas)"><svg class="ox-icon"><use href="#i-campana"/></svg><span class="ox-badge-count">4</span></button>
+          <span class="ox-badge is-danger">Vencido</span>
+          <span class="ox-badge is-warn">En espera</span>
+          <span class="ox-badge">En curso</span>
+          <span class="ox-badge is-ok">Resuelto</span>
+          <span class="ox-chip">Facturación</span>
+        </div>
+      </article>
+
+      <article class="ox-card">
+        <div class="ox-card-head"><h3>Íconos</h3><span class="ox-muted" style="font-size: 12.5px">OrbitCX.icono('nombre')</span></div>
+        <div class="iconos" id="iconos"></div>
+      </article>
+    </section>
+
+
+    <!-- ================= Tabla con filtros ================= -->
+    <section class="guia-seccion" id="tabla">
+      <header>
+        <h2>Tabla con filtros</h2>
+        <p>Para listas largas, como la bandeja de Comet. El borde izquierdo de cada fila avisa cuánto falta para que venza el ticket.</p>
+      </header>
+
+      <div class="ox-toolbar">
+        <div class="ox-tabs" role="tablist" aria-label="Estado">
+          <button class="ox-tab is-active" type="button" role="tab" aria-selected="true">Abiertos 37</button>
+          <button class="ox-tab" type="button" role="tab" aria-selected="false">Míos 8</button>
+          <button class="ox-tab" type="button" role="tab" aria-selected="false">En espera 6</button>
+          <button class="ox-tab" type="button" role="tab" aria-selected="false">Resueltos</button>
+        </div>
+        <label class="ox-search"><svg class="ox-icon"><use href="#i-buscar"/></svg><input type="search" placeholder="Buscar por número, cliente o asunto"></label>
+        <div class="ox-field">
+          <label class="ox-sr" for="filtroCategoria">Categoría</label>
+          <select id="filtroCategoria"><option>Todas las categorías</option><option>Técnico</option><option>Facturación</option><option>Móvil</option></select>
+        </div>
+        <div class="ox-toolbar-end"><a class="ox-btn ox-btn-primary" href="#formulario"><svg class="ox-icon"><use href="#i-mas"/></svg>Nuevo ticket</a></div>
+      </div>
+
+      <div class="ox-table-wrap">
+        <table class="ox-table">
+          <thead><tr><th>Ticket</th><th>Cliente y asunto</th><th>Categoría</th><th>Estado</th><th>Asignado</th><th>Vence</th></tr></thead>
+          <tbody>
+            <tr style="--c: var(--ox-danger)"><td class="ox-mono">TK-2041</td><td class="cliente"><a href="#detalle">Sin servicio desde ayer</a><small>Laura Méndez</small></td><td><span class="ox-chip">Técnico</span></td><td><span class="ox-badge">En curso</span></td><td>Martín Acosta</td><td class="vence" style="--c: var(--ox-danger)">Vencido hace 12 min</td></tr>
+            <tr style="--c: var(--ox-warn)"><td class="ox-mono">TK-2038</td><td class="cliente"><a href="#detalle">Cargo duplicado en la factura</a><small>Diego Pereyra</small></td><td><span class="ox-chip">Facturación</span></td><td><span class="ox-badge is-warn">En espera</span></td><td>Carla Núñez</td><td class="vence" style="--c: var(--ox-warn)">En 18 min</td></tr>
+            <tr style="--c: var(--ox-warn)"><td class="ox-mono">TK-2035</td><td class="cliente"><a href="#detalle">El técnico no llegó a la visita</a><small>Ana Silveira</small></td><td><span class="ox-chip">Campo</span></td><td><span class="ox-badge">En curso</span></td><td>Martín Acosta</td><td class="vence" style="--c: var(--ox-warn)">En 47 min</td></tr>
+            <tr><td class="ox-mono">TK-2033</td><td class="cliente"><a href="#detalle">Portabilidad demorada</a><small>Jorge Castro</small></td><td><span class="ox-chip">Móvil</span></td><td><span class="ox-badge is-neutral">Nuevo</span></td><td class="ox-muted">Sin asignar</td><td class="vence">En 1 h 35 min</td></tr>
+            <tr><td class="ox-mono">TK-2029</td><td class="cliente"><a href="#detalle">Quiere cambiar a un plan de 600 megas</a><small>Valentina Ríos</small></td><td><span class="ox-chip">Calidad</span></td><td><span class="ox-badge is-ok">Resuelto</span></td><td>Carla Núñez</td><td class="vence">Cumplido</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- ================= Formulario ================= -->
+    <section class="guia-seccion" id="formulario">
+      <header>
+        <h2>Formulario</h2>
+        <p>Dos columnas en escritorio y una en el celular. A la derecha, los artículos de Nebula que pueden resolver el caso antes de crear el ticket.</p>
+      </header>
+
+      <div class="ox-split">
+        <form class="ox-card is-solid ox-form" onsubmit="return false">
+          <div class="ox-field"><label for="fCliente">Cliente</label><input id="fCliente" placeholder="Nombre o número de cliente" value="Laura Méndez"></div>
+          <div class="ox-field"><label for="fTelefono">Teléfono de contacto</label><input id="fTelefono" value="099 555 014"></div>
+          <div class="ox-field"><label for="fCategoria">Categoría</label><select id="fCategoria"><option>Técnico</option><option>Campo</option><option>Facturación</option><option>Móvil</option><option>Calidad</option><option>Redes</option></select></div>
+          <div class="ox-field">
+            <span id="fPrioridadLabel" style="font-size: 13px; color: var(--ox-muted)">Prioridad</span>
+            <div class="ox-tabs" role="radiogroup" aria-labelledby="fPrioridadLabel">
+              <button class="ox-tab" type="button">Baja</button><button class="ox-tab is-active" type="button">Media</button><button class="ox-tab" type="button">Alta</button><button class="ox-tab" type="button">Urgente</button>
+            </div>
+          </div>
+          <div class="ox-field is-wide is-error"><label for="fAsunto">Asunto</label><input id="fAsunto" placeholder="Qué le pasa al cliente, en una línea"><span class="ox-hint">Escriba el asunto para poder crear el ticket.</span></div>
+          <div class="ox-field is-wide"><label for="fDetalle">Detalle</label><textarea id="fDetalle">El cliente no tiene internet desde ayer a la noche. Ya reinició el módem dos veces y la luz de "LOS" está en rojo.</textarea><span class="ox-hint">Incluya lo que el cliente ya probó.</span></div>
+          <div class="ox-form-actions"><button class="ox-btn ox-btn-secondary" type="button">Cancelar</button><button class="ox-btn ox-btn-primary" type="submit">Crear ticket</button></div>
+        </form>
+
+        <aside class="ox-card">
+          <div class="ox-card-head"><h3><svg class="ox-icon"><use href="#i-libro"/></svg>Puede resolverse con Nebula</h3></div>
+          <div class="ox-list">
+            <a class="sugerencia" href="#texto"><b>Luz LOS en rojo en el módem</b><small>Procedimiento · 4 pasos</small></a>
+            <a class="sugerencia" href="#texto"><b>Sin servicio: qué revisar antes de agendar visita</b><small>Guion de atención</small></a>
+            <a class="sugerencia" href="#texto"><b>Incidentes activos en Zona Norte</b><small>Actualizado hace 25 min</small></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- ================= Kanban ================= -->
+    <section class="guia-seccion" id="tablero">
+      <header>
+        <h2>Tablero</h2>
+        <p>Los mismos tickets agrupados por estado. Cada tarjeta muestra solo lo necesario para decidir qué atender primero.</p>
+      </header>
+
+      <div class="ox-board">
+        <section class="ox-board-col">
+          <header><span class="ox-badge is-neutral">Nuevo</span><span class="ox-count">2</span></header>
+          <a class="ox-board-card" href="#detalle"><b>Portabilidad demorada</b><span class="ox-chip" style="justify-self: start">Móvil</span><footer><span class="ox-mono">TK-2033</span><span>En 1 h 35 min</span></footer></a>
+          <a class="ox-board-card" href="#detalle"><b>No le llega el código de verificación</b><span class="ox-chip" style="justify-self: start">Móvil</span><footer><span class="ox-mono">TK-2044</span><span>En 3 h</span></footer></a>
+        </section>
+        <section class="ox-board-col">
+          <header><span class="ox-badge">En curso</span><span class="ox-count">2</span></header>
+          <a class="ox-board-card" href="#detalle" style="--c: var(--ox-danger)"><b>Sin servicio desde ayer</b><span class="ox-chip" style="justify-self: start">Técnico</span><footer><span class="ox-mono">TK-2041</span><span style="color: var(--ox-danger)">Vencido hace 12 min</span></footer></a>
+          <a class="ox-board-card" href="#detalle" style="--c: var(--ox-warn)"><b>El técnico no llegó a la visita</b><span class="ox-chip" style="justify-self: start">Campo</span><footer><span class="ox-mono">TK-2035</span><span style="color: var(--ox-warn)">En 47 min</span></footer></a>
+        </section>
+        <section class="ox-board-col">
+          <header><span class="ox-badge is-warn">En espera</span><span class="ox-count">1</span></header>
+          <a class="ox-board-card" href="#detalle" style="--c: var(--ox-warn)"><b>Cargo duplicado en la factura</b><span class="ox-chip" style="justify-self: start">Facturación</span><footer><span class="ox-mono">TK-2038</span><span style="color: var(--ox-warn)">En 18 min</span></footer></a>
+        </section>
+        <section class="ox-board-col">
+          <header><span class="ox-badge is-ok">Resuelto</span><span class="ox-count">1</span></header>
+          <a class="ox-board-card" href="#detalle"><b>Quiere cambiar a un plan de 600 megas</b><span class="ox-chip" style="justify-self: start">Calidad</span><footer><span class="ox-mono">TK-2029</span><span>Cumplido</span></footer></a>
+        </section>
+      </div>
+    </section>
+
+
+    <!-- ================= Detalle ================= -->
+    <section class="guia-seccion" id="detalle">
+      <header>
+        <h2>Detalle</h2>
+        <p>La historia del caso a la izquierda y los datos para gestionarlo a la derecha. Las notas internas se distinguen de lo que se le dijo al cliente.</p>
+      </header>
+
+      <div class="ox-split">
+        <article class="ox-card is-solid">
+          <div class="detalle-titulo">
+            <div class="ox-row"><span class="ox-mono ox-muted">TK-2041</span><span class="ox-badge">En curso</span><span class="ox-badge is-danger">Vencido hace 12 min</span></div>
+            <h2>Sin servicio desde ayer</h2>
+          </div>
+          <ol class="ox-timeline" style="margin-top: 22px">
+            <li style="--c: var(--ox-brand)">
+              <div class="ox-timeline-head"><b>Laura Méndez</b><span class="ox-muted">por teléfono</span><time>Ayer 22:40</time></div>
+              <div class="ox-timeline-body">No tengo internet desde hace una hora. Ya reinicié el módem y sigue igual.</div>
+            </li>
+            <li style="--c: var(--ox-warn)">
+              <div class="ox-timeline-head"><b>Martín Acosta</b><span class="ox-muted">nota interna</span><time>Hoy 09:15</time></div>
+              <div class="ox-timeline-body is-note">La luz LOS está en rojo. No hay incidente en su zona: hay que agendar una visita.</div>
+            </li>
+            <li>
+              <div class="ox-timeline-head"><b>Martín Acosta</b><span class="ox-muted">respuesta al cliente</span><time>Hoy 09:20</time></div>
+              <div class="ox-timeline-body">Laura, revisamos su conexión y vamos a enviarle un técnico. Le confirmamos el horario en el día.</div>
+            </li>
+          </ol>
+          <div class="ox-field" style="margin-top: 4px">
+            <label for="respuesta">Responder</label>
+            <textarea id="respuesta" placeholder="Escriba la respuesta para el cliente"></textarea>
+          </div>
+          <div class="ox-row" style="justify-content: flex-end; margin-top: 12px">
+            <button class="ox-btn ox-btn-secondary" type="button">Agregar nota interna</button>
+            <button class="ox-btn ox-btn-primary" type="button">Enviar respuesta</button>
+          </div>
+        </article>
+
+        <aside class="ox-card">
+          <div class="ox-card-head"><h3>Datos del ticket</h3></div>
+          <dl class="ox-props">
+            <dt>Cliente</dt><dd>Laura Méndez</dd>
+            <dt>Teléfono</dt><dd>099 555 014</dd>
+            <dt>Categoría</dt><dd>Técnico</dd>
+            <dt>Prioridad</dt><dd>Alta</dd>
+            <dt>Asignado</dt><dd>Martín Acosta</dd>
+            <dt>Creado</dt><dd>Ayer 22:40</dd>
+            <dt>Vence</dt><dd style="color: var(--ox-danger)">Hoy 11:40</dd>
+          </dl>
+          <div class="ox-row" style="margin-top: 18px">
+            <button class="ox-btn ox-btn-secondary is-small" type="button"><svg class="ox-icon"><use href="#i-escalar"/></svg>Escalar</button>
+            <button class="ox-btn ox-btn-secondary is-small" type="button"><svg class="ox-icon"><use href="#i-check"/></svg>Marcar resuelto</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+    <!-- ================= Texto ================= -->
+    <section class="guia-seccion" id="texto">
+      <header>
+        <h2>Página de texto</h2>
+        <p>Para guiones y procedimientos de Nebula: una sola columna, ancho cómodo de leer y lo que se le dice al cliente resaltado.</p>
+      </header>
+
+      <article class="ox-card is-solid">
+        <div class="ox-row" style="justify-content: space-between">
+          <span class="ox-chip">Procedimiento técnico</span>
+          <button class="ox-btn ox-btn-ghost is-small" type="button"><svg class="ox-icon"><use href="#i-copiar"/></svg>Copiar guion</button>
+        </div>
+        <div class="ox-prose">
+          <h2>Luz LOS en rojo en el módem</h2>
+          <p>La luz LOS indica que el módem no recibe señal de la fibra. Casi siempre se resuelve con una visita técnica, pero antes hay que descartar un incidente en la zona.</p>
+          <ol>
+            <li>Busque la dirección del cliente en <a href="#texto">Incidentes activos</a>.</li>
+            <li>Si hay un incidente, informe el tiempo estimado y no agende visita.</li>
+            <li>Si no hay incidente, pida que revise que el cable verde esté bien conectado.</li>
+            <li>Si la luz sigue en rojo, agende una visita técnica.</li>
+          </ol>
+          <h3>Qué decirle al cliente</h3>
+          <blockquote><p>"Veo que su módem no está recibiendo señal. No hay cortes en su zona, así que vamos a enviarle un técnico. ¿Le queda bien que lo visite mañana entre las 8 y las 12?"</p></blockquote>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- ================= Vacío ================= -->
+    <section class="guia-seccion" id="vacio">
+      <header>
+        <h2>Sin resultados</h2>
+        <p>Cuando no hay nada para mostrar, se dice por qué y qué se puede hacer.</p>
+      </header>
+      <article class="ox-card">
+        <div class="ox-empty-state">
+          <svg class="ox-icon"><use href="#i-bandeja"/></svg>
+          <b>No hay tickets con esos filtros</b>
+          <p>Pruebe con otra categoría o busque por el número de cliente.</p>
+          <button class="ox-btn ox-btn-secondary" type="button">Limpiar filtros</button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="ox-footer">Big Tower es una empresa ficticia y los datos son de ejemplo. Imagen de fondo generada con IA. Íconos de Lucide (licencia ISC).</footer>
+  </main>
+</div>
+
+<script>
+  /* Menú de la guía: una entrada por sección de esta página */
+  OrbitCX.shell({
+    module: 'ui',
+    title: 'Sistema de diseño',
+    sky: 'full',
+    org: 'OrbitCX UI v2',
+    nav: [
+      { icon: 'panel', label: 'Fundamentos', href: '#fundamentos' },
+      { icon: 'bandeja', label: 'Tabla con filtros', href: '#tabla' },
+      { icon: 'editar', label: 'Formulario', href: '#formulario' },
+      { icon: 'tablero', label: 'Tablero', href: '#tablero' },
+      { icon: 'ticket', label: 'Detalle', href: '#detalle' },
+      { icon: 'libro', label: 'Página de texto', href: '#texto' }
+    ]
+  });
+
+  /* Lista de todos los íconos disponibles, con su nombre */
+  document.getElementById('iconos').innerHTML = OrbitCX.iconos
+    .map(nombre => `<span>${OrbitCX.icono(nombre)}${OrbitCX.esc(nombre)}</span>`)
+    .join('');
+</script>
+</body>
+</html>

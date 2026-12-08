@@ -1,0 +1,518 @@
+/* =========================================================
+   OrbitCX UI · v2
+   ---------------------------------------------------------
+   Sistema de diseño de la suite OrbitCX (Nebula, Comet,
+   Mission Control y Constellation). Es la estética "vidrio
+   sobre el espacio": paneles semitransparentes, el horizonte
+   de la Tierra de fondo e íconos de línea.
+
+   Cada módulo lo carga con una ruta relativa:
+     <link rel="stylesheet" href="../orbitcx-ui/v2/orbit.css">
+
+   La v2 usa los mismos nombres de clases que la v1 (ox-card,
+   ox-btn, ox-table...), así un módulo migra cambiando la ruta
+   y los íconos. La v1 queda intacta para lo ya publicado.
+
+   Solo hay modo oscuro.
+
+   Orden del archivo:
+     1. Variables (colores, vidrio, radios, tipografía)
+     2. Base
+     3. Fondo: estrellas y horizonte
+     4. Estructura: menú lateral y contenido
+     5. Superficies de vidrio (tarjetas, indicadores)
+     6. Controles (botones, formularios, pestañas, buscador)
+     7. Datos (tablas, badges, barras, filas con estado)
+     8. Patrones de pantalla (filtros, formulario, Kanban, detalle, texto)
+     9. Pantallas chicas y movimiento reducido
+   ========================================================= */
+
+/* Tipografía Geist (licencia OFL), servida por jsDelivr. Es una sola
+   fuente "variable": un archivo trae todos los grosores, del 100 al 900. */
+@font-face {
+  font-family: "Geist";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Fondo y texto */
+  --ox-bg: #04050B;                       /* casi negro, apenas azul */
+  --ox-text: #E8EAF4;
+  --ox-muted: #9BA1B9;                    /* texto secundario */
+  --ox-faint: #646B86;                    /* texto terciario: ejes, horarios */
+  --ox-line: rgba(255, 255, 255, .07);    /* separadores dentro de un panel */
+
+  /* Vidrio: muy transparente y con desenfoque de lo que hay detrás.
+     Bordes de un hilo y casi sin sombra, para que todo se vea liviano. */
+  --ox-surface: rgba(14, 17, 32, .34);
+  --ox-surface-solid: rgba(10, 12, 24, .62);   /* para tablas y listas: se leen mejor */
+  --ox-surface-2: rgba(255, 255, 255, .035);   /* relleno suave dentro de un panel */
+  --ox-bg-2: rgba(255, 255, 255, .03);         /* fondo de los campos de formulario */
+  --ox-border: rgba(255, 255, 255, .055);
+  --ox-shine: rgba(255, 255, 255, .06);        /* el filo de luz de arriba */
+  --ox-blur: blur(18px) saturate(140%);
+
+  /* Azul de la suite: menú, links y botones. Es el mismo en los cuatro
+     módulos, para que la interfaz se vea sobria y de una sola pieza. */
+  --ox-brand: #5B9DFF;
+  --ox-brand-2: #3CCFB6;
+
+  /* Color de cada módulo: solo para el selector de módulos y sus datos */
+  --ox-nebula: #9B8CFF;
+  --ox-comet: #F4A94E;
+  --ox-mission: #5B9DFF;
+  --ox-constellation: #3CCFB6;
+  --ox-gold: #E3C07A;                     /* dorado suave: para gráficos con muchas series */
+
+  /* Estados */
+  --ox-ok: #46D99A;
+  --ox-warn: #F4A94E;
+  --ox-danger: #F5333F;                    /* rojo de alarma: puro, sin tirar a rosado */
+  --ox-info: #5B9DFF;
+
+  /* Acento del módulo actual: cada módulo lo pisa con data-module */
+  --ox-accent: var(--ox-brand);
+
+  /* Radios con jerarquía: más grande el contenedor, más chico lo de adentro */
+  --ox-radius: 16px;
+  --ox-radius-sm: 10px;
+  --ox-radius-xs: 8px;
+  --ox-shadow: 0 24px 60px rgba(0, 0, 0, .5);   /* solo para lo que flota (menú en celular) */
+
+  --ox-font-display: "Geist", "Segoe UI", system-ui, sans-serif;
+  --ox-font-body: "Geist", "Segoe UI", system-ui, sans-serif;
+  --ox-font-mono: "Geist Mono", ui-monospace, monospace;
+  color-scheme: dark;
+}
+:root[data-module="nebula"]        { --ox-accent: var(--ox-nebula); }
+:root[data-module="comet"]         { --ox-accent: var(--ox-comet); }
+:root[data-module="mission"]       { --ox-accent: var(--ox-mission); }
+:root[data-module="constellation"] { --ox-accent: var(--ox-constellation); }
+
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--ox-bg);
+  color: var(--ox-text);
+  font: 400 14px/1.55 var(--ox-font-body);
+  font-feature-settings: "tnum" 1;   /* números del mismo ancho, para que no "bailen" */
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 { font-family: var(--ox-font-display); font-weight: 500; line-height: 1.2; margin: 0; letter-spacing: -.015em; }
+a { color: var(--ox-brand); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ox-brand); outline-offset: 2px; border-radius: 6px; }
+::selection { background: rgba(91, 157, 255, .35); }
+
+/* Íconos de línea: <svg class="ox-icon"><use href="#i-panel"/></svg>
+   (los arma OrbitCX.icono('panel')) */
+.ox-icon {
+  width: 18px; height: 18px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.ox-mono { font-family: var(--ox-font-mono); font-size: .93em; }
+.ox-muted { color: var(--ox-muted); }
+/* Texto chico arriba de un título. Sin mayúsculas ni letra espaciada:
+   solo dice en qué parte de la suite está la persona. */
+.ox-eyebrow { font-size: 13px; color: var(--ox-muted); }
+.ox-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+
+/* ---------- 3. Fondo ---------- */
+/* orbit.js inserta <div class="ox-sky"> al principio del <body>.
+   En la página de inicio de cada módulo el horizonte se ve completo;
+   en las pantallas de trabajo (data-sky="low") queda bajo y tenue
+   para no distraer. */
+.ox-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ox-sky-stars {
+  position: absolute; inset: 0; opacity: .5;
+  background:
+    radial-gradient(1px 1px at 8% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 22% 38%, #cfd8ff, transparent),
+    radial-gradient(1px 1px at 41% 8%, #fff, transparent),
+    radial-gradient(1px 1px at 57% 26%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 68% 6%, #fff, transparent),
+    radial-gradient(1px 1px at 83% 18%, #dfe6ff, transparent),
+    radial-gradient(1px 1px at 93% 34%, #fff, transparent),
+    radial-gradient(1px 1px at 31% 61%, #fff, transparent),
+    radial-gradient(1px 1px at 12% 78%, #fff, transparent);
+  background-size: 620px 520px;
+}
+/* Imagen del horizonte de la Tierra (generada con IA). Se funde hacia
+   abajo para que las tablas queden sobre fondo oscuro. */
+.ox-sky-photo {
+  position: absolute; inset: 0 0 auto 0; height: 600px;
+  background: url("assets/planeta.jpg") center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent);
+          mask-image: linear-gradient(to bottom, #000 62%, transparent);
+  animation: ox-aparecer 1.4s ease-out both;
+}
+:root[data-sky="low"] .ox-sky-photo { height: 420px; opacity: .42; }
+@keyframes ox-aparecer { from { opacity: 0; } }
+
+
+/* ---------- 4. Estructura ---------- */
+.ox-app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+/* Menú lateral */
+.ox-side {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 26px;
+  padding: 24px 16px 16px;
+  background: rgba(6, 8, 18, .55);
+  backdrop-filter: var(--ox-blur); -webkit-backdrop-filter: var(--ox-blur);
+  border-right: 1px solid var(--ox-border);
+}
+.ox-logo { display: flex; align-items: center; gap: 12px; padding: 0 10px; color: var(--ox-text); text-decoration: none; }
+.ox-logo svg { width: 38px; height: 38px; flex: none; color: #CFE0FF; }
+.ox-logo b { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+.ox-logo small { display: block; font-size: 12px; color: var(--ox-muted); }
+
+.ox-nav { display: grid; gap: 2px; }
+.ox-side-label { margin: 0 0 6px; padding: 0 12px; font-size: 12px; color: var(--ox-faint); }
+.ox-nav-item {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px; border-radius: var(--ox-radius-xs);
+  color: var(--ox-muted); font-weight: 500; text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.ox-nav-item:hover { color: var(--ox-text); background: rgba(255, 255, 255, .035); }
+.ox-nav-item.is-active {
+  color: var(--ox-text);
+  background: linear-gradient(90deg, rgba(91, 157, 255, .13), rgba(91, 157, 255, 0));
+}
+.ox-nav-item.is-active::before {   /* barra luminosa a la izquierda */
+  content: ""; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--ox-brand); box-shadow: 0 0 8px rgba(91, 157, 255, .6);
+}
+.ox-nav-item.is-active .ox-icon { color: var(--ox-brand); }
+.ox-nav-item.is-off { opacity: .45; pointer-events: none; }
+.ox-nav-item .ox-count {
+  margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 500; text-align: center; line-height: 19px;
+  background: rgba(255, 255, 255, .07); color: var(--ox-text);
+}
+/* Punto de color de cada módulo en "Otros módulos" */
+.ox-dot { width: 8px; height: 8px; margin: 0 5px; flex: none; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px color-mix(in srgb, var(--c) 70%, transparent); }
+
+/* Pie del menú: la persona que usa la demo */
+.ox-side-foot { margin-top: auto; display: grid; gap: 10px; }
+.ox-user {
+  display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 14px;
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--ox-border);
+}
+.ox-avatar {
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%;
+  background: linear-gradient(135deg, #2B3A6B, #151B36); border: 1px solid rgba(255, 255, 255, .12);
+  font-size: 12.5px; font-weight: 600;
+}
+.ox-user b { display: block; font-size: 13.5px; font-weight: 500; }
+.ox-user small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ox-muted); }
+.ox-online { width: 7px; height: 7px; border-radius: 50%; background: var(--ox-ok); box-shadow: 0 0 8px var(--ox-ok); }
+.ox-side-foot > small { padding: 0 12px; font-size: 12px; color: var(--ox-faint); }
+
+/* Contenido */
+.ox-main { min-width: 0; padding: 32px 36px 28px; display: grid; gap: 20px; align-content: start; }
+.ox-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; padding-bottom: 14px; }
+.ox-page-head h1 { margin-top: 4px; font-size: clamp(28px, 3vw, 40px); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+.ox-page-head p { margin: 8px 0 0; max-width: 62ch; font-size: 15px; color: var(--ox-muted); }
+/* En la página de inicio del módulo el título es más grande, como el saludo del panel */
+:root[data-sky="full"] .ox-page-head { padding: 6px 0 30px; }
+:root[data-sky="full"] .ox-page-head h1 { font-size: clamp(32px, 3.6vw, 48px); }
+.ox-menu-btn { display: none; }
+.ox-footer { padding-top: 12px; font-size: 12px; color: var(--ox-faint); border-top: 1px solid var(--ox-line); }
+
+
+/* ---------- 5. Superficies de vidrio ---------- */
+.ox-card, .ox-kpi, .ox-table-wrap {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0) 35%), var(--ox-surface);
+  border: 1px solid var(--ox-border);
+  border-radius: var(--ox-radius);
+  backdrop-filter: var(--ox-blur); -webkit-backdrop-filter: var(--ox-blur);
+  box-shadow: inset 0 1px 0 var(--ox-shine);
+}
+.ox-card { padding: 18px 20px; min-width: 0; }
+/* Tarjeta más opaca, para listas largas y texto */
+.ox-card.is-solid { background: var(--ox-surface-solid); }
+.ox-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.ox-card-head h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
+.ox-card-head h3 .ox-icon { color: var(--ox-muted); }
+.ox-card-head a { font-size: 13px; font-weight: 500; text-decoration: none; }
+.ox-card-head a:hover { text-decoration: underline; }
+.ox-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(var(--min, 260px), 1fr)); }
+
+/* Indicadores. El color (--c) aparece en el ícono, el valor de la
+   variación y un filo fino arriba; el resto queda neutro. */
+.ox-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.ox-kpi {
+  --c: var(--ox-accent);
+  overflow: hidden; padding: 15px 18px 14px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c) 30%, transparent);
+}
+.ox-kpi::before {   /* resplandor muy suave del color, arriba a la izquierda */
+  content: ""; position: absolute; inset: -50% 45% 45% -25%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 11%, transparent), transparent 65%);
+}
+.ox-kpi small { position: relative; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ox-muted); }
+.ox-kpi small .ox-icon { color: var(--c); }
+.ox-kpi b { position: relative; display: block; margin: 10px 0 4px; font-size: 30px; font-weight: 400; letter-spacing: -.035em; line-height: 1.05; }
+.ox-kpi .ox-delta { position: relative; font-size: 12.5px; color: var(--ox-ok); }
+.ox-kpi .ox-delta.is-down { color: var(--ox-danger); }
+.ox-kpi .ox-delta.is-flat { color: var(--ox-muted); }
+
+
+/* ---------- 6. Controles ---------- */
+.ox-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+  height: 38px; padding: 0 16px; border-radius: var(--ox-radius-xs);
+  font: 500 14px var(--ox-font-body); white-space: nowrap; text-decoration: none;
+  border: 1px solid transparent; transition: background .15s, border-color .15s;
+}
+.ox-btn .ox-icon { width: 16px; height: 16px; }
+/* Principal: vidrio con un tinte azul y letra clara. Se distingue del
+   secundario por el tinte, sin un bloque de color que grite. */
+.ox-btn-primary {
+  background: rgba(91, 157, 255, .14); color: #DCE8FF;
+  border-color: rgba(91, 157, 255, .32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.ox-btn-primary:hover { background: rgba(91, 157, 255, .22); border-color: rgba(91, 157, 255, .5); }
+.ox-btn-secondary { background: rgba(255, 255, 255, .045); color: var(--ox-text); border-color: rgba(255, 255, 255, .09); }
+.ox-btn-secondary:hover { background: rgba(255, 255, 255, .08); }
+.ox-btn-ghost { background: transparent; color: var(--ox-brand); padding: 0 10px; }
+.ox-btn-ghost:hover { background: rgba(91, 157, 255, .08); }
+.ox-btn-danger { background: rgba(245, 51, 63, .1); color: #FF5A63; border-color: rgba(245, 51, 63, .3); }
+.ox-btn.is-small { height: 30px; padding: 0 12px; font-size: 13px; }
+.ox-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Botón redondo con solo un ícono (campana, cerrar...) */
+.ox-icon-btn {
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; flex: none;
+  border-radius: 50%; cursor: pointer; color: var(--ox-text);
+  background: var(--ox-surface); border: 1px solid var(--ox-border);
+  backdrop-filter: var(--ox-blur); -webkit-backdrop-filter: var(--ox-blur);
+}
+.ox-icon-btn:hover { background: rgba(255, 255, 255, .06); }
+.ox-icon-btn .ox-badge-count {
+  position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px;
+  display: grid; place-items: center; border-radius: 999px; background: var(--ox-danger); color: #fff;
+  font-size: 11px; font-weight: 600;
+}
+
+/* Formularios */
+.ox-field { display: grid; gap: 6px; }
+.ox-field label { font-size: 13px; color: var(--ox-muted); }
+.ox-field .ox-hint { font-size: 12px; color: var(--ox-faint); }
+.ox-input, .ox-field input, .ox-field select, .ox-field textarea {
+  width: 100%; min-height: 40px; padding: 9px 12px;
+  background: var(--ox-bg-2); color: var(--ox-text);
+  border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--ox-radius-xs);
+  font: 400 14px var(--ox-font-body); transition: border-color .15s, background .15s;
+}
+.ox-field textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+.ox-field select { appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, var(--ox-muted) 50%), linear-gradient(135deg, var(--ox-muted) 50%, transparent 50%); background-position: calc(100% - 17px) 52%, calc(100% - 12px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.ox-field select option { background: #0B0E1C; }
+.ox-input::placeholder, .ox-field input::placeholder, .ox-field textarea::placeholder { color: var(--ox-faint); }
+.ox-input:hover, .ox-field input:hover, .ox-field select:hover, .ox-field textarea:hover { border-color: rgba(255, 255, 255, .14); }
+.ox-input:focus, .ox-field input:focus, .ox-field select:focus, .ox-field textarea:focus {
+  outline: none; border-color: rgba(91, 157, 255, .6); background: rgba(91, 157, 255, .05);
+  box-shadow: 0 0 0 3px rgba(91, 157, 255, .14);
+}
+.ox-field.is-error input, .ox-field.is-error select, .ox-field.is-error textarea { border-color: rgba(245, 51, 63, .6); }
+.ox-field.is-error .ox-hint { color: var(--ox-danger); }
+
+/* Buscador redondeado con ícono */
+.ox-search {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  height: 40px; padding: 0 14px; border-radius: 999px; color: var(--ox-muted);
+  background: var(--ox-surface); border: 1px solid var(--ox-border);
+  backdrop-filter: var(--ox-blur); -webkit-backdrop-filter: var(--ox-blur);
+}
+.ox-search:focus-within { border-color: rgba(91, 157, 255, .5); }
+.ox-search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--ox-text); font: inherit; }
+.ox-search input::placeholder { color: var(--ox-faint); }
+.ox-search kbd { font: 500 11px var(--ox-font-body); color: var(--ox-faint); padding: 2px 7px; border-radius: 6px; border: 1px solid var(--ox-line); }
+
+/* Pestañas: control segmentado, discreto */
+.ox-tabs {
+  display: inline-flex; gap: 2px; max-width: 100%; overflow-x: auto; padding: 3px;
+  border-radius: 10px; background: rgba(255, 255, 255, .03); border: 1px solid var(--ox-border);
+}
+.ox-tab {
+  border: 0; background: transparent; color: var(--ox-muted); cursor: pointer; white-space: nowrap;
+  padding: 6px 12px; border-radius: 7px; font: 500 13px var(--ox-font-body);
+}
+.ox-tab:hover { color: var(--ox-text); }
+.ox-tab.is-active { color: var(--ox-text); background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+
+
+/* ---------- 7. Datos ---------- */
+/* Tablas: siempre sobre vidrio más opaco, para que se lean bien */
+.ox-table-wrap { overflow-x: auto; background: var(--ox-surface-solid); }
+.ox-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ox-table th {
+  text-align: left; font-size: 12.5px; font-weight: 500; color: var(--ox-faint); white-space: nowrap;
+  padding: 13px 16px 11px; border-bottom: 1px solid var(--ox-line);
+}
+.ox-table td { padding: 11px 16px; border-bottom: 1px solid var(--ox-line); vertical-align: middle; }
+.ox-table tr:last-child td { border-bottom: 0; }
+.ox-table tbody tr { transition: background .12s; }
+.ox-table tbody tr:hover td { background: rgba(255, 255, 255, .025); }
+/* Fila con estado: el borde izquierdo dice qué tan urgente es (--c) */
+.ox-table tr[style*="--c"] td:first-child { box-shadow: inset 2px 0 0 var(--c); }
+.ox-table a { color: var(--ox-text); text-decoration: none; font-weight: 500; }
+.ox-table a:hover { color: var(--ox-brand); }
+
+/* Estado: punto de color y texto, sin "pastilla" llamativa */
+.ox-badge {
+  --c: var(--ox-info);
+  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  font-size: 12.5px; font-weight: 500; color: color-mix(in srgb, var(--c) 80%, #fff);
+  padding: 2px 9px 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--c) 10%, transparent);
+}
+.ox-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.ox-badge.is-ok { --c: var(--ox-ok); }
+.ox-badge.is-warn { --c: var(--ox-warn); }
+.ox-badge.is-danger { --c: var(--ox-danger); }
+.ox-badge.is-accent { --c: var(--ox-accent); }
+.ox-badge.is-neutral { --c: var(--ox-muted); }
+/* Etiqueta neutra (categoría, canal) */
+.ox-chip {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 9px; border-radius: 6px;
+  color: var(--ox-muted); background: rgba(255, 255, 255, .04); border: 1px solid var(--ox-border);
+}
+
+/* Barra de progreso fina */
+.ox-bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.ox-bar > i { display: block; height: 100%; width: var(--w, 0%); background: var(--c, var(--ox-brand)); border-radius: 999px; }
+
+/* Fila de lista con estado (alertas, tickets por vencer, avisos) */
+.ox-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ox-item {
+  padding: 10px 12px; border-radius: var(--ox-radius-sm);
+  background: rgba(255, 255, 255, .018);
+  border-left: 2px solid var(--c, var(--ox-line));
+}
+.ox-item b { display: block; font-size: 13.5px; font-weight: 500; }
+.ox-item small { display: block; color: var(--ox-muted); font-size: 12.5px; }
+
+/* Utilidades */
+.ox-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ox-empty { color: var(--ox-faint); font-size: 14px; padding: 28px 18px; text-align: center; }
+/* Estado vacío con ícono, título y una acción */
+.ox-empty-state { display: grid; justify-items: center; gap: 6px; padding: 36px 20px; text-align: center; }
+.ox-empty-state .ox-icon { width: 28px; height: 28px; color: var(--ox-faint); margin-bottom: 6px; }
+.ox-empty-state b { font-size: 15px; font-weight: 500; }
+.ox-empty-state p { margin: 0 0 10px; max-width: 42ch; color: var(--ox-muted); }
+
+
+/* ---------- 8. Patrones de pantalla ---------- */
+
+/* Barra arriba de una tabla: pestañas, buscador, filtros y acción */
+.ox-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ox-toolbar .ox-search { flex: 1 1 240px; max-width: 360px; }
+.ox-toolbar .ox-field select { min-height: 40px; width: auto; }
+.ox-toolbar-end { margin-left: auto; display: flex; gap: 8px; }
+
+/* Dos columnas: lo principal a la izquierda, un costado angosto a la derecha */
+.ox-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 16px; align-items: start; }
+.ox-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ox-form .is-wide { grid-column: 1 / -1; }
+.ox-form-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--ox-line); }
+
+/* Tablero Kanban: una columna por estado */
+.ox-board { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(230px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 4px; }
+.ox-board-col {
+  display: grid; gap: 8px; align-content: start; min-height: 200px; padding: 12px;
+  border-radius: var(--ox-radius); background: rgba(255, 255, 255, .02); border: 1px solid var(--ox-border);
+}
+.ox-board-col > header { display: flex; align-items: center; gap: 8px; padding: 2px 4px 6px; font-size: 13px; font-weight: 500; }
+.ox-board-col > header .ox-count { margin-left: auto; font-size: 12px; color: var(--ox-faint); }
+.ox-board-card {
+  display: grid; gap: 8px; padding: 12px; border-radius: var(--ox-radius-sm);
+  background: var(--ox-surface-solid); border: 1px solid var(--ox-border);
+  border-left: 2px solid var(--c, var(--ox-border));
+  color: var(--ox-text); text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+.ox-board-card:hover { background: rgba(20, 24, 44, .8); border-color: rgba(255, 255, 255, .1); border-left-color: var(--c, rgba(255, 255, 255, .1)); }
+.ox-board-card b { font-size: 13.5px; font-weight: 500; line-height: 1.35; }
+.ox-board-card footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ox-muted); }
+
+/* Lista de propiedades (detalle de un ticket o de un agente) */
+.ox-props { display: grid; grid-template-columns: auto 1fr; gap: 11px 16px; margin: 0; font-size: 13.5px; }
+.ox-props dt { color: var(--ox-muted); }
+.ox-props dd { margin: 0; text-align: right; }
+
+/* Línea de tiempo: conversación de un ticket, historial, turno */
+.ox-timeline { list-style: none; margin: 0; padding: 0; }
+.ox-timeline > li { position: relative; padding: 0 0 20px 26px; }
+.ox-timeline > li::before {   /* la línea */
+  content: ""; position: absolute; left: 4px; top: 12px; bottom: -2px; width: 1px; background: var(--ox-line);
+}
+.ox-timeline > li:last-child::before { display: none; }
+.ox-timeline > li::after {    /* el punto */
+  content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--ox-bg); border: 1.5px solid var(--c, var(--ox-faint));
+}
+.ox-timeline-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 13px; }
+.ox-timeline-head b { font-weight: 500; }
+.ox-timeline-head time { color: var(--ox-faint); font-size: 12px; }
+.ox-timeline-body { margin-top: 6px; padding: 11px 14px; border-radius: var(--ox-radius-sm); background: rgba(255, 255, 255, .03); color: var(--ox-text); }
+.ox-timeline-body.is-note { background: rgba(244, 169, 78, .06); border: 1px dashed rgba(244, 169, 78, .25); }
+
+/* Texto largo (guiones, procedimientos): una columna cómoda de leer */
+.ox-prose { max-width: 68ch; font-size: 15px; line-height: 1.7; }
+.ox-prose h2 { font-size: 20px; margin: 28px 0 10px; }
+.ox-prose h3 { font-size: 16px; margin: 22px 0 8px; }
+.ox-prose p, .ox-prose ul, .ox-prose ol { margin: 0 0 14px; color: #D3D7E6; }
+.ox-prose li { margin-bottom: 6px; }
+.ox-prose ol { padding-left: 22px; }
+.ox-prose blockquote {
+  margin: 0 0 16px; padding: 12px 16px; border-left: 2px solid var(--ox-brand);
+  border-radius: 0 var(--ox-radius-sm) var(--ox-radius-sm) 0; background: rgba(91, 157, 255, .06); color: var(--ox-text);
+}
+.ox-prose blockquote p:last-child { margin-bottom: 0; }
+
+
+/* ---------- 9. Pantallas chicas ---------- */
+@media (max-width: 1100px) {
+  .ox-split { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .ox-form { grid-template-columns: minmax(0, 1fr); }
+  .ox-toolbar-end { margin-left: 0; width: 100%; }
+  .ox-toolbar-end .ox-btn { flex: 1; }
+  .ox-toolbar .ox-search { max-width: none; }
+}
+@media (max-width: 900px) {
+  .ox-app { grid-template-columns: 1fr; }
+  /* El menú se esconde a la izquierda y se abre con [data-ox-menu] */
+  .ox-side {
+    position: fixed; z-index: 50; inset: 0 auto 0 0; width: 272px;
+    background: rgba(6, 8, 18, .94);
+    transform: translateX(-100%); transition: transform .2s ease;
+    box-shadow: var(--ox-shadow);
+  }
+  .ox-app.is-menu-open .ox-side { transform: none; }
+  .ox-menu-btn { display: inline-flex; margin-bottom: 8px; }
+  .ox-main { padding: 18px 16px 24px; }
+  .ox-page-head { padding-bottom: 6px; }
+  :root[data-sky="full"] .ox-page-head { padding-bottom: 14px; }
+  .ox-sky-photo { height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
