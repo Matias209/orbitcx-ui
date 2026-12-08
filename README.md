@@ -4,6 +4,8 @@
 
 **[Ver la portada de la suite](https://matias209.github.io/orbitcx-ui/)** | **[Ver el sistema de diseño](https://matias209.github.io/orbitcx-ui/patrones.html)**
 
+![Captura de la portada de OrbitCX](docs/captura.webp)
+
 ---
 
 ## Qué es OrbitCX
