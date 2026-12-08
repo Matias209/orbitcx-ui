@@ -27,16 +27,18 @@
      9. Pantallas chicas y movimiento reducido
    ========================================================= */
 
-/* Tipografía Geist (licencia OFL), servida por jsDelivr. Es una sola
-   fuente "variable": un archivo trae todos los grosores, del 100 al 900. */
+/* Tipografía Geist (licencia OFL, ver assets/fonts/LICENSE.txt). Los
+   archivos están dentro del repo, así la suite no depende de otro
+   servidor. Es una fuente "variable": un archivo trae todos los
+   grosores, del 100 al 900. */
 @font-face {
   font-family: "Geist";
-  src: url("https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  src: url("assets/fonts/Geist-Variable.woff2") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Geist Mono";
-  src: url("https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  src: url("assets/fonts/GeistMono-Variable.woff2") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
 }
 
@@ -58,6 +60,14 @@
   --ox-bg-2: rgba(255, 255, 255, .03);         /* fondo de los campos de formulario */
   --ox-border: rgba(255, 255, 255, .055);
   --ox-shine: rgba(255, 255, 255, .06);        /* el filo de luz de arriba */
+  --ox-border-strong: rgba(255, 255, 255, .12); /* borde al pasar el mouse */
+  --ox-hover: rgba(255, 255, 255, .04);         /* fondo al pasar el mouse */
+  --ox-fill: rgba(255, 255, 255, .025);         /* bloque dentro de una tarjeta */
+  --ox-off: rgba(255, 255, 255, .14);           /* algo apagado (ej: desconectados) */
+  --ox-star-line: rgba(255, 255, 255, .22);     /* líneas de las constelaciones */
+  --ox-white: #FFFFFF;                          /* el centro brillante de una estrella */
+  --ox-overlay: rgba(10, 12, 24, .92);          /* paneles que flotan sobre la página */
+  --ox-shadow-pop: 0 18px 40px rgba(0, 0, 0, .45);
   --ox-blur: blur(18px) saturate(140%);
 
   /* Azul de la suite: menú, links y botones. Es el mismo en los cuatro
